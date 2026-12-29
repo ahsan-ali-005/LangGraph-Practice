@@ -41,7 +41,7 @@ def evaluate_analysis(state: AnalysisState):
     essay = state["essay"]
     prompt = f"Give feedback on the given essay based on its depth of analysis:\n {essay}"
     output = structured_model.invoke(prompt)
-    return {"analysis_feedback" : output.feedback, "individual_scores" : [output.score] }
+    return {"analysis_feedback" : output.feedback, "individual_scores" : [output.score] } # must pass in list to add to individual_scores
 
 def evaluate_thought(state: AnalysisState):
     essay = state["essay"]
