@@ -29,22 +29,3 @@ graph.add_edge(START, "chat_model")
 graph.add_edge("chat_model", END)
 
 chatbot = graph.compile(checkpointer=checkpointer)
-
-
-while True:
-    
-    user_message = input("User: ")
-
-    if user_message.lower().strip() in ("exit", "bye", "quit"):
-        break
-
-    config = {"configurable" : {"thread_id": "thread-1"}}
-    response = chatbot.invoke({"messages" : [HumanMessage(content=user_message)]}, config=config)
-    print("AI: ", response["messages"][-1].content[0]["text"])
-
-
-print(chatbot.get_state(config=config)) # gives complete state of given thread_id
-print("\n *******\n")
-print(chatbot.get_state_history(config=config)) # gives generator of all checkpointers
-for state in chatbot.get_state_history(config=config): # accessing state at each level shows in descending order
-    print(state)
